@@ -11,8 +11,8 @@ st.set_page_config(page_title=APP_NAME, layout="wide")
 INK, TEAL, SLATE, AMBER, BLUE, RED = "#0F2740", "#0F766E", "#5F6F81", "#B45309", "#2563A8", "#B42318"
 
 CSS = """
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 html, body, [class*="css"], .stMarkdown, button, input, select, textarea {font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif !important;}
 [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer {visibility: hidden; height: 0;}
 header[data-testid="stHeader"] {background: transparent;}
@@ -28,14 +28,33 @@ section[data-testid="stSidebar"] .block-container {padding: 1.6rem 1.1rem;}
 .page-sub {font-size: 1.0rem; color: %SLATE%; margin: 4px 0 14px 0;}
 .notice {font-size: .8rem; color: #7A4B06; background: #FEF6E7; border: 1px solid #F6DFB0; border-radius: 8px;
          padding: 7px 12px; margin-bottom: 20px;}
-.h2 {font-size: 1.05rem; font-weight: 600; color: %INK%; margin: 22px 0 8px 0;}
+.h2 {font-size: 1.3rem; font-weight: 700; color: %INK%; margin: 38px 0 2px 0; padding-left: 12px; border-left: 4px solid %TEAL%; letter-spacing: -.2px;}
+.h2sub {font-size: .92rem; color: %SLATE%; margin: 2px 0 14px 16px;}
+.gap-card {border-radius: 16px; padding: 30px 32px;}
+.gap-card.dark {background: %INK%; color: #fff;}
+.gap-card.light {background: #E9F5F3; border: 1px solid #C9E3DF; color: %INK%;}
+.eyebrow {font-size: .72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 14px;}
+.dark .eyebrow {color: #5EEAD4;} .light .eyebrow {color: %TEAL%;}
+.big-text {font-size: 1.2rem; line-height: 1.65; font-weight: 500;}
+.dark mark {background: rgba(251,191,36,.22); color: #FDE68A; padding: 1px 5px; border-radius: 4px;}
+.light mark {background: rgba(15,118,110,.16); color: #0B5D56; padding: 1px 5px; border-radius: 4px;}
+.grp {background: #fff; border: 1px solid #E4EAF0; border-radius: 16px; padding: 22px 24px 8px 24px; border-top: 5px solid var(--c);}
+.grp .gt {font-size: .74rem; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--c); margin-bottom: 16px;}
+.gi {display: flex; gap: 13px; margin-bottom: 18px;}
+.tick {flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--t); color: var(--c); display: flex;
+       align-items: center; justify-content: center; font-size: .82rem; font-weight: 700; margin-top: 1px;}
+.gi b {display: block; font-size: .96rem; color: %INK%; margin-bottom: 3px;}
+.gi .d {display: block; font-size: .87rem; color: #4A5B6D; line-height: 1.55;}
+.page-title, .page-sub, .notice, .h2, .h2sub, .card, .card *, .kpi, .kpi *, .step, .step *, .result, .result *,
+.panel, .panel *, .gap-card, .gap-card *, .grp, .grp *, .brand, .brand-sub, .side-facts, .side-facts *, .cover,
+.meter-note, .fine, .legend, .quote, .quote * {font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif !important;}
 .grid {display: grid; gap: 14px; margin: 4px 0 8px 0;}
 .g2 {grid-template-columns: repeat(2, 1fr);} .g3 {grid-template-columns: repeat(3, 1fr);}
 .g4 {grid-template-columns: repeat(4, 1fr);} .g5 {grid-template-columns: repeat(5, 1fr);}
 @media (max-width: 950px) {.g3, .g4, .g5 {grid-template-columns: repeat(2, 1fr);} }
 @media (max-width: 600px) {.grid {grid-template-columns: 1fr;} }
 .card {background: #fff; border: 1px solid #E4EAF0; border-radius: 12px; padding: 18px 20px;}
-.card h4 {margin: 0 0 8px 0; font-size: .98rem; font-weight: 600; color: %INK%;}
+.card .ct {margin: 0 0 8px 0; font-size: 1rem; font-weight: 600; color: %INK%;}
 .card p, .card li {font-size: .9rem; color: #3B4C5E; line-height: 1.55; margin: 0 0 6px 0;}
 .card ul {padding-left: 18px; margin: 0;}
 .kpi {background: #fff; border: 1px solid #E4EAF0; border-radius: 12px; padding: 16px 18px;}
@@ -51,7 +70,7 @@ section[data-testid="stSidebar"] .block-container {padding: 1.6rem 1.1rem;}
 .result.flag {border-left: 6px solid %AMBER%; background: #FFFAF2;}
 .result.noflag {border-left: 6px solid %BLUE%; background: #F5F9FE;}
 .result.stop {border-left: 6px solid %RED%; background: #FEF5F4;}
-.result h3 {margin: 0 0 6px 0; font-size: 1.15rem; color: %INK%;}
+.result .rt {margin: 0 0 8px 0; font-size: 1.2rem; font-weight: 700; color: %INK%;}
 .result p {margin: 5px 0; font-size: .9rem; color: #3B4C5E; line-height: 1.5;}
 .meter {position: relative; height: 12px; background: #E4EAF0; border-radius: 6px; margin: 14px 0 6px 0;}
 .meter-fill {height: 12px; border-radius: 6px; background: %INK%;}
@@ -76,6 +95,77 @@ section[data-testid="stSidebar"] .block-container {padding: 1.6rem 1.1rem;}
               color: %TEAL%; margin-bottom: 6px;}
 .cover {background: #F0F7F6; border: 1px solid #CFE5E2; border-radius: 10px; padding: 9px 13px; font-size: .84rem; color: #24504C; margin-top: 8px;}
 .cover.thin {background: #FFF6E8; border-color: #F3D9A6; color: #7A4B06;}
+.h3 {font-size: 1.02rem; font-weight: 700; color: %INK%; margin: 22px 0 8px 0;}
+.ex {background: #fff; border: 1px solid #E4EAF0; border-top: 5px solid var(--c); border-radius: 12px; padding: 14px 16px 12px 16px; min-height: 196px; margin-bottom: 8px;}
+.exb {display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: 1.2px; color: var(--c); background: var(--t); padding: 3px 9px; border-radius: 20px;}
+.exa {font-size: 2rem; font-weight: 700; color: %INK%; margin: 8px 0 0 0; line-height: 1.1;}
+.exs {font-size: 1.3rem; color: var(--c); margin-right: 8px;}
+.ext {font-size: .92rem; font-weight: 600; color: %INK%; margin-top: 2px;}
+.exd {font-size: .78rem; color: %SLATE%; margin-top: 6px; line-height: 1.45;}
+.exm {font-size: .78rem; color: #3B4C5E; margin-top: 8px; line-height: 1.45; border-top: 1px dashed #E0E6ED; padding-top: 7px;}
+.exc {font-size: .7rem; color: %SLATE%; margin-top: 5px; text-transform: none;}
+.cm {display: grid; grid-template-columns: 90px 1fr 1fr; gap: 6px; align-items: stretch; text-align: center;}
+.cmh {font-size: .74rem; font-weight: 600; color: %SLATE%; padding: 4px 0; border-bottom: 3px solid transparent;}
+.cmh.on {color: %INK%; border-bottom-color: %INK%;}
+.cmr {font-size: .74rem; font-weight: 600; color: %SLATE%; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px;}
+.cmc {border-radius: 10px; padding: 12px 6px; border: 2px solid transparent;}
+.cmc .n {font-size: 1.7rem; font-weight: 700; line-height: 1.1;}
+.cmc .k {font-size: .72rem; font-weight: 600; margin-top: 2px;}
+.cmc.g {background: #E3F3F1; color: %TEAL%;} .cmc.r {background: #FBE7E4; color: %RED%;}
+.cmc.a {background: #FDF0DC; color: %AMBER%;} .cmc.b {background: #E3EEF9; color: %BLUE%;}
+.cmc.on {border-color: %INK%; box-shadow: 0 0 0 3px rgba(15,39,64,.12); transform: scale(1.04);}
+.reality {border-radius: 12px; padding: 12px 16px; margin-bottom: 4px; border-left: 6px solid;}
+.reality p {margin: 4px 0 0 0; font-size: .86rem; line-height: 1.5; color: #2F4052;}
+.rtag {font-size: .7rem; font-weight: 700; letter-spacing: 1.3px;}
+.reality.hit {background: #E3F3F1; border-color: %TEAL%;} .reality.hit .rtag {color: %TEAL%;}
+.reality.ok {background: #E3EEF9; border-color: %BLUE%;} .reality.ok .rtag {color: %BLUE%;}
+.reality.miss {background: #FBE7E4; border-color: %RED%;} .reality.miss .rtag {color: %RED%;}
+.reality.fa {background: #FDF0DC; border-color: %AMBER%;} .reality.fa .rtag {color: %AMBER%;}
+.next {border-radius: 10px; padding: 10px 14px; font-size: .86rem; color: #2F4052; line-height: 1.5;}
+.next b {display: block; font-size: .72rem; letter-spacing: 1.1px; text-transform: uppercase; margin-bottom: 2px;}
+.next.flag {background: #FDF0DC;} .next.flag b {color: %AMBER%;}
+.next.clear {background: #E3EEF9;} .next.clear b {color: %BLUE%;}
+.next.stop {background: #FBE7E4;} .next.stop b {color: %RED%; font-size: .8rem; text-transform: none; letter-spacing: 0; margin-bottom: 6px;}
+.pill2 {display: inline-block; background: #fff; border: 1px solid #F0C4BE; color: %RED%; font-size: .76rem; font-weight: 600; border-radius: 20px; padding: 3px 11px; margin: 3px 6px 0 0;}
+.ex, .ex *, .cm, .cm *, .reality, .reality *, .next, .next *, .pill2, .h3 {font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif !important;}
+.ptitle {font-size: 1rem; font-weight: 700; color: %INK%; margin: 0 0 6px 0; display: flex; align-items: center; gap: 9px;}
+.pi {width: 12px; height: 12px; border-radius: 4px; display: inline-block;}
+.p1 {background: %TEAL%;} .p2 {background: %AMBER%;} .p3 {background: %BLUE%;}
+.chips {display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;}
+.chip {background: #F0F3F7; border-radius: 20px; padding: 4px 11px; font-size: .74rem; font-weight: 600; color: %INK%;}
+.chip i {font-style: normal; font-weight: 500; color: %SLATE%; margin-right: 3px;}
+.chip.na {background: #FBE7E4; color: %RED%;}
+.fact {background: #fff; border: 1px solid #E4EAF0; border-radius: 14px; padding: 18px 20px; border-top: 4px solid %TEAL%;}
+.fact.hot {border-top-color: %RED%; background: #FFF8F7;}
+.fi {font-size: 1.4rem; color: %TEAL%;} .fact.hot .fi {color: %RED%;}
+.fact .ft {font-size: 1.08rem; font-weight: 700; color: %INK%; margin-top: 4px; line-height: 1.25;}
+.fact .fd {font-size: .84rem; color: %SLATE%; margin-top: 2px;}
+.paths {display: grid; grid-template-columns: 210px 1fr; gap: 18px; background: #fff; border: 1px solid #E4EAF0; border-radius: 16px; padding: 22px; margin: 14px 0;}
+.pstart {background: %INK%; border-radius: 14px; color: #fff; text-align: center; padding: 22px 12px; display: flex; flex-direction: column; justify-content: center;}
+.pfig {font-size: 2.6rem; color: #FF8A7A; line-height: 1;} .pl {font-size: .85rem; line-height: 1.45; margin-top: 10px; color: #DDE6EF;}
+.planes {display: grid; gap: 12px;}
+.lane {border-radius: 12px; padding: 14px 16px;}
+.lane.bad {background: #FFF3F1; border: 1px solid #F3C9C3;} .lane.good {background: #E9F5F3; border: 1px solid #BFE0DB;}
+.lh {font-size: .72rem; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: %SLATE%;}
+.lflow {display: flex; align-items: center; gap: 10px; margin: 8px 0 6px 0; flex-wrap: wrap;}
+.node {background: #fff; border: 1px solid #D5DCE4; border-radius: 10px; padding: 8px 14px; font-size: .88rem; font-weight: 600; color: %INK%;}
+.node.end.bad {background: %RED%; color: #fff; border-color: %RED%;} .node.end.good {background: %TEAL%; color: #fff; border-color: %TEAL%;}
+.arr {font-size: 1.3rem; color: %SLATE%;}
+.lf {font-size: .84rem; color: #3B4C5E;}
+.quote2 {position: relative; background: %INK%; color: #fff; border-radius: 16px; padding: 28px 34px 22px 64px; margin: 6px 0 8px 0;}
+.qm {position: absolute; left: 22px; top: 6px; font-size: 4.2rem; color: #2DD4BF; line-height: 1;}
+.qt {font-size: 1.05rem; line-height: 1.65; color: #EAF0F6;} .qt b {color: #fff;}
+.qt mark {background: rgba(250,204,21,.18); color: #FDE68A; padding: 1px 6px; border-radius: 5px;}
+.qs {font-size: .7rem; letter-spacing: 1.3px; text-transform: uppercase; color: #8FA6BD; margin-top: 12px;}
+.fact, .fact *, .paths, .paths *, .quote2, .quote2 *, .chips, .chips *, .ptitle {font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif !important;}
+@media (max-width: 800px) {.paths {grid-template-columns: 1fr;}}
+.ptitle {display: flex; gap: 12px; align-items: center; margin-bottom: 6px;}
+.pico {width: 38px; height: 38px; border-radius: 10px; background: #E3F3F1; display: flex; align-items: center; justify-content: center; font-size: 1.15rem;}
+.ptitle b {display: block; color: %INK%; font-size: .98rem;} .ptitle i {font-style: normal; font-size: .76rem; color: %SLATE%;}
+.legendbox div {font-size: .86rem; color: #2F4052; margin: 10px 0; display: flex; align-items: center; gap: 10px;}
+.legendbox i {width: 14px; height: 14px; border-radius: 4px; display: inline-block; flex: none;}
+.ptitle, .ptitle *, .legendbox, .legendbox * {font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif !important;}
+div[data-testid="stSlider"] [role="slider"] {background: %TEAL% !important;}
 </style>
 """
 for k, v in {"INK": INK, "TEAL": TEAL, "SLATE": SLATE, "AMBER": AMBER, "BLUE": BLUE, "RED": RED}.items():
@@ -97,7 +187,17 @@ def kpi(label, value, sub=""):
 
 
 def card(title, body):
-    return f'<div class="card"><h4>{title}</h4>{body}</div>'
+    return f'<div class="card"><div class="ct">{title}</div>{body}</div>'
+
+
+def section(title, sub=""):
+    show(f'<div class="h2">{title}</div>' + (f'<div class="h2sub">{sub}</div>' if sub else ""))
+
+
+def group(title, color, tint, items):
+    rows = "".join(f'<div class="gi"><span class="tick">&#10003;</span><div><b>{h}</b>'
+                   f'<span class="d">{d}</span></div></div>' for h, d in items)
+    return f'<div class="grp" style="--c:{color};--t:{tint}"><div class="gt">{title}</div>{rows}</div>'
 
 
 def grid(n, items):
@@ -122,11 +222,12 @@ def fmt_val(f, v):
     return hc.CHOICES[f][int(v)] if f in hc.CHOICES else f"{v:g}"
 
 
-@st.cache_resource(show_spinner="Setting up the model for first use. This takes about a minute.")
+@st.cache_resource(show_spinner="Loading the model...")
 def get_artifacts():
     if not hc.artifacts_ready():
-        import train
-        train.main()
+        st.error("The trained model files are missing or out of date. Run `python train.py` locally, "
+                 "commit the `artifacts/` folder, and redeploy.")
+        st.stop()
     return hc.load_artifacts()
 
 
@@ -164,6 +265,72 @@ with st.sidebar:
 
 
 # ================================================================== OVERVIEW
+PROBLEM = """
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+*{box-sizing:border-box} body{margin:0;font-family:'Inter',-apple-system,'Segoe UI',sans-serif;color:#0F2740}
+.wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;align-items:stretch}
+.left{background:#0F2740;border-radius:18px;padding:30px 30px 26px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.k{font-size:11px;letter-spacing:1.4px;font-weight:700;color:#5EEAD4}
+h2{font-size:26px;line-height:1.22;margin:10px 0 0;letter-spacing:-.4px}
+h2 em{font-style:normal;color:#FBBF24}
+.steps{margin-top:22px;display:grid;gap:12px}
+.s{display:flex;gap:12px;align-items:center;opacity:0;transform:translateX(-14px);animation:in .6s forwards}
+.s:nth-child(2){animation-delay:.5s}.s:nth-child(3){animation-delay:1s}
+.ic{flex:none;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(255,255,255,.1)}
+.s b{display:block;font-size:14px}.s span{font-size:12.5px;color:#A9BCD0}
+@keyframes in{to{opacity:1;transform:none}}
+.right{background:#fff;border:1px solid #E4EAF0;border-radius:18px;padding:18px 18px 12px;position:relative}
+svg{width:100%;height:auto;display:block}
+.beam{transform-origin:260px 215px;transform:rotate(0);animation:tilt 2s cubic-bezier(.3,1.4,.5,1) .6s forwards}
+@keyframes tilt{to{transform:rotate(-9deg)}}
+.pan{transform-origin:0px 215px;animation:un 2s cubic-bezier(.3,1.4,.5,1) .6s forwards}@keyframes un{to{transform:rotate(9deg)}}
+.cap{font-size:12px;text-align:center;color:#5F6F81;margin-top:2px}
+.cap b{color:#0F766E}
+@media(prefers-reduced-motion:reduce){.s{animation:none;opacity:1;transform:none}.beam{animation:none;transform:rotate(-9deg)}.pan{animation:none;transform:rotate(9deg)}}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+ <div class="left">
+  <div><div class="k">THE PROBLEM</div>
+  <h2>A sick patient who is cleared by mistake costs far more than <em>one extra check</em>.</h2>
+  <div class="steps">
+   <div class="s"><div class="ic">&#10084;</div><div><b>Leading cause of mortality</b><span>Cardiovascular disease</span></div></div>
+   <div class="s"><div class="ic">&#9888;</div><div><b>No reliable early-risk tool</b><span>Clinicians lack data-driven support</span></div></div>
+   <div class="s"><div class="ic">&#10003;</div><div><b>Our answer: flag, then review</b><span>Models tuned for recall, so high-risk patients reach a clinician</span></div></div>
+  </div></div>
+ </div>
+ <div class="right">
+  <svg viewBox="0 0 520 348" role="img" aria-label="Scale: a missed sick patient outweighs a false alarm">
+   <polygon points="260,215 232,300 288,300" fill="#CBD5E1"/>
+   <rect x="200" y="298" width="120" height="8" rx="4" fill="#94A3B8"/>
+   <g class="beam">
+    <rect x="60" y="208" width="400" height="14" rx="7" fill="#0F2740"/>
+    <g transform="translate(120,0)"><g class="pan">
+      <line x1="0" y1="215" x2="-44" y2="262" stroke="#94A3B8" stroke-width="2"/><line x1="0" y1="215" x2="44" y2="262" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="-56" y="262" width="112" height="10" rx="5" fill="#B42318"/>
+      <circle cx="0" cy="238" r="26" fill="#FBE7E4" stroke="#B42318" stroke-width="3"/>
+      <text x="0" y="246" text-anchor="middle" font-size="24" fill="#B42318">&#9829;</text>
+    </g></g>
+    <g transform="translate(400,0)"><g class="pan">
+      <line x1="0" y1="215" x2="-44" y2="262" stroke="#94A3B8" stroke-width="2"/><line x1="0" y1="215" x2="44" y2="262" stroke="#94A3B8" stroke-width="2"/>
+      <rect x="-56" y="262" width="112" height="10" rx="5" fill="#B45309"/>
+      <circle cx="0" cy="248" r="12" fill="#FDF0DC" stroke="#B45309" stroke-width="3"/>
+    </g></g>
+   </g>
+   <text x="105" y="318" text-anchor="middle" font-size="13" font-weight="700" fill="#B42318">Sick patient missed</text>
+   <text x="105" y="335" text-anchor="middle" font-size="12" fill="#5F6F81">untreated risk, late diagnosis</text>
+   <text x="420" y="318" text-anchor="middle" font-size="13" font-weight="700" fill="#B45309">Healthy patient flagged</text>
+   <text x="420" y="335" text-anchor="middle" font-size="12" fill="#5F6F81">one more look by a clinician</text>
+   <text x="260" y="95" text-anchor="middle" font-size="46" font-weight="700" fill="#0F766E">%RECALL%</text>
+   <text x="260" y="120" text-anchor="middle" font-size="13" fill="#5F6F81">of true cases flagged in testing</text>
+  </svg>
+  <div class="cap">So the threshold <b>leans toward flagging</b>. That choice is what "prioritising recall" means.</div>
+ </div>
+</div>
+"""
+
 HERO = """
 <meta charset="utf-8">
 <style>
@@ -230,19 +397,20 @@ def page_overview():
     show('<div class="notice" style="margin-top:14px">Pilot decision-support tool. Not a medical device. '
          'A clinician makes every final decision.</div>')
 
-    # ---- business problem (verbatim)
-    show('<div class="h2">The business problem</div>')
-    grid(2, [
-        '<div class="quote"><small>The gap</small>Cardiovascular disease remains a leading cause of mortality, '
-        'and clinicians lack reliable, data-driven tools to support early risk assessment, a gap that carries '
-        'a high clinical cost when a sick patient is missed.</div>',
-        '<div class="quote"><small>Our approach</small>Classification models predict the presence of heart '
-        'disease from structured patient data, prioritising recall so that high-risk patients are flagged '
-        'for further review rather than being incorrectly cleared.</div>'])
+    # ---- business problem, shown as a visual
+    section("The business problem", "Why a missed patient and a false alarm are not equal mistakes.")
+    st.components.v1.html(PROBLEM.replace("%RECALL%", f"{recall:.0%}"), height=520)
+    with st.expander("Read the full problem statement"):
+        st.write("Cardiovascular disease remains a leading cause of mortality, and clinicians lack reliable, "
+                 "data-driven tools to support early risk assessment, a gap that carries a high clinical cost when "
+                 "a sick patient is missed. This project addresses that problem by training classification models "
+                 "to predict the presence of heart disease from structured patient symptom data, prioritising "
+                 "recall so that high-risk patients are flagged for further review rather than being incorrectly "
+                 "cleared.")
 
     # ---- pictograms from real test results
     caught, cleared = int(round(recall * 100)), int(round(spec * 100))
-    show('<div class="h2">What that looks like for 100 patients</div>')
+    section("What that looks like for 100 patients", "Real results on patients the model never saw during training.")
     grid(2, [
         f'<div class="panel"><div class="big">{caught} of 100</div>'
         f'<div class="cap">patients who <b>have</b> heart disease are flagged for review.</div>'
@@ -259,7 +427,7 @@ def page_overview():
                "A small sample, so read these as approximate.")
 
     # ---- how it works
-    show('<div class="h2">How it works</div>')
+    section("How it works", "From intake to a clinician's decision.")
     grid(4, [f'<div class="step"><div class="n">{n}</div><div class="t">{t}</div><div class="d">{d}</div></div>'
              for n, t, d in [(1, "Enter intake data", "Ten routine values per patient, one at a time or as a file."),
                              (2, "Entries are checked", "Impossible values are rejected. Missing ones are listed, never guessed."),
@@ -273,7 +441,7 @@ def page_overview():
     ages_all = [a for v in stats["ages_by_sex"].values() for a in v]
     n_f, n_all = len(stats["ages_by_sex"]["0"]), len(ages_all)
     under40 = sum(a < 40 for a in ages_all)
-    show('<div class="h2">Who the model has seen</div>')
+    section("Who the model has seen", "Where the data is thin, scores are less reliable, and the app says so.")
     grid(3, [kpi("Women in the data", f"{n_f / n_all:.0%}", "the model has far less to learn from here"),
              kpi("Patients under 40", f"{under40 / n_all:.0%}", "thin coverage for younger patients"),
              kpi("Age range", f"{min(ages_all):.0f} to {max(ages_all):.0f}", "outside this, the app warns")])
@@ -288,7 +456,7 @@ def page_overview():
                "that the score is less reliable.")
 
     # ---- what we tested
-    show('<div class="h2">What we tested: real data only vs. adding synthetic rows</div>')
+    section("What we tested: real data only vs. adding synthetic rows", "Does generating extra training rows improve performance on real patients?")
     res = pd.DataFrame([{"Model": r["model"].replace("_", " ").capitalize(),
                          "Training": "Real only" if r["training"] == "real_only" else "With synthetic rows",
                          "PR-AUC": r["cv_pr_auc"]} for r in metrics["results"].values()])
@@ -302,143 +470,317 @@ def page_overview():
                "Performance was the same either way, and results are reported on real patients only.")
 
     # ---- safeguards
-    show('<div class="h2">Built-in safeguards</div>')
-    grid(4, [
-        card("Who uses it, and when", "<p>Triage nurses and referral coordinators at intake or pre-referral, to "
-             "order the queue for further review.</p>"),
-        card("Missing test results", "<p>If a value is not available, the app names what is missing and does not "
-             "score. It never fills gaps silently.</p>"),
-        card("Implausible entries", "<p>Cholesterol of 0 or an age of 150 is rejected with a clear message. Unusual "
-             "but possible values trigger a warning.</p>"),
-        card("Thin spots in the data", "<p>Younger patients and women are under-represented. The app shows how many "
-             "similar patients it has seen and warns when it is few.</p>"),
-        card("Score and flag together", "<p>You see the flag, the score and the threshold, plus the factors that "
-             "pushed the score up or down.</p>"),
-        card("No flag is not a clearance", "<p>A negative result says so plainly, and advises review if symptoms "
-             "are present.</p>"),
-        card("Expect false alarms", "<p>The model favours recall, so some flags will be wrong. A flag means "
-             "&quot;look closer&quot;, not &quot;diagnosed&quot;.</p>"),
-        card("What happens next", "<p>Flagged patients go to a clinician, who decides on confirmatory testing. "
-             "The threshold can be tuned to your capacity.</p>")])
+    section("Built-in safeguards", "Every limit is shown in the app, not buried in documentation.")
+    grid(3, [
+        group("Before it scores", TEAL, "#D5EEEA", [
+            ("Missing test results", "If a value is not available, the app names it and does not score. It never fills gaps silently."),
+            ("Implausible entries", "A cholesterol of 0 or an age of 150 is rejected with a clear message. Unusual but possible values trigger a warning."),
+            ("Thin spots in the data", "Younger patients and women are under-represented. The app shows how many similar patients it has seen.")]),
+        group("When you read the result", AMBER, "#FBE8D0", [
+            ("Score and flag together", "You see the flag, the score and the threshold, plus the factors that pushed the score up or down."),
+            ("No flag is not a clearance", "A negative result says so plainly and advises review if symptoms are present."),
+            ("Expect false alarms", "The model favours recall, so some flags will be wrong. A flag means &quot;look closer&quot;, not &quot;diagnosed&quot;.")]),
+        group("After the flag", BLUE, "#D8E6F5", [
+            ("Who uses it, and when", "Triage nurses and referral coordinators at intake or pre-referral, to order the queue for review."),
+            ("A clinician decides", "Flagged patients go to a clinician, who chooses confirmatory testing."),
+            ("Tunable to capacity", "The threshold explorer shows flags, misses and false alarms for your own patient numbers.")])])
 
 
 # ================================================================== ASSESS A PATIENT
-PRESETS = {
-    "Higher-risk": dict(age=62.0, sex=1, cp=4, trestbps=150.0, chol=268.0, fbs=0, restecg=2,
-                        thalach=108.0, exang=1, oldpeak=3.0),
-    "Lower-risk": dict(age=41.0, sex=0, cp=2, trestbps=118.0, chol=190.0, fbs=0, restecg=0,
-                       thalach=172.0, exang=0, oldpeak=0.0),
-    "Missing values": dict(age=41.0, sex=0, cp=2, trestbps=118.0, chol=190.0, fbs=0, restecg=0,
-                           thalach=172.0, exang=0, oldpeak=0.0, na=("chol", "thalach")),
-    "Impossible entry": dict(age=41.0, sex=0, cp=2, trestbps=118.0, chol=0.0, fbs=0, restecg=0,
-                             thalach=172.0, exang=0, oldpeak=0.0),
-    "Young patient": dict(age=24.0, sex=1, cp=3, trestbps=125.0, chol=200.0, fbs=0, restecg=0,
-                          thalach=180.0, exang=0, oldpeak=0.0),
+KIND_META = {
+    "hit": ("HIT", TEAL, "#E3F3F1", "Flagged, and had disease",
+            "Model: flagged. Reality: disease confirmed."),
+    "correct": ("CORRECT CLEAR", BLUE, "#E3EEF9", "Not flagged, and healthy",
+                "Model: not flagged. Reality: no disease."),
+    "miss": ("MISS", RED, "#FBE7E4", "Not flagged, but had disease",
+             "Model: not flagged. Reality: disease. The risk to design around."),
+    "false_alarm": ("FALSE ALARM", AMBER, "#FDF0DC", "Flagged, but healthy",
+                    "Model: flagged. Reality: no disease. The cost of high recall."),
+    "thin": ("THIN DATA", SLATE, "#EAEEF2", "Rare in the training data",
+             "Model: scores, but warns the result is less reliable."),
+    "missing": ("MISSING VALUE", SLATE, "#EAEEF2", "Cholesterol not measured",
+                "Model: refuses to score and says what is missing."),
+    "impossible": ("IMPOSSIBLE ENTRY", RED, "#FBE7E4", "Cholesterol typed as 0",
+                   "Model: blocks the entry instead of scoring it."),
+}
+REALITY = {
+    "hit": ("hit", "HIT", "The model flagged this patient and the record confirms heart disease. This is the outcome the tool is built for."),
+    "correct": ("ok", "CORRECT CLEAR", "Not flagged, and no disease on record. Even so, a clear result is not a clearance."),
+    "miss": ("miss", "MISS", "Not flagged, but this patient did have disease. No threshold removes these completely, which is why a clear result never closes the case."),
+    "false_alarm": ("fa", "FALSE ALARM", "Flagged, but no disease on record. This is the price of favouring recall: a clinician looks, finds nothing, and that is acceptable."),
 }
 
 
-def load_preset(name):
-    p = PRESETS[name]
+def build_examples():
+    """Real held-out patients (from train.py) plus two edited copies that trigger the safeguards."""
+    ex = {e["kind"]: e for e in art.get("examples", [])}
+    out = {k: dict(features=e["features"], source=e.get("source", ""), na=(), score=e.get("score"),
+                   n_similar=e.get("n_similar")) for k, e in ex.items()}
+    base = ex.get("correct") or ex.get("hit")
+    if base:
+        out["missing"] = dict(features=dict(base["features"]), source=base.get("source", ""), na=("chol",),
+                              score=None)
+        f2 = dict((ex.get("hit") or base)["features"]); f2["chol"] = 0.0
+        out["impossible"] = dict(features=f2, source=(ex.get("hit") or base).get("source", ""), na=(),
+                                 score=None)
+    order = ["hit", "correct", "miss", "false_alarm", "thin", "missing", "impossible"]
+    return {k: out[k] for k in order if k in out}
+
+
+def load_example(kind, e):
     for f in hc.FEATURES:
-        st.session_state[f] = p[f]
-        st.session_state[f"na_{f}"] = f in p.get("na", ())
+        v = e["features"][f]
+        if f in SLIDERS:
+            v = min(max(float(v), SLIDERS[f][0]), SLIDERS[f][1])
+        st.session_state[f] = int(v) if f in hc.CHOICES else float(v)
+        st.session_state[f"na_{f}"] = f in e["na"]
+    st.session_state["active"] = kind
+    st.session_state["active_snapshot"] = {f: (None if f in e["na"] else float(e["features"][f]))
+                                           for f in hc.FEATURES}
+
+
+def ex_card(kind, e):
+    badge, color, tint, title, line = KIND_META[kind]
+    ft = e["features"]
+    sex = "&#9794;" if int(ft["sex"]) == 1 else "&#9792;"
+    cp = hc.CHOICES["cp"][int(ft["cp"])].split(" (")[0]
+    extra = f'{e["n_similar"]} similar patients' if kind == "thin" and e.get("n_similar") is not None else \
+        (e["source"].title() + " cohort" if e.get("source") else "")
+    chol = "not measured" if "chol" in e["na"] else f'{ft["chol"]:.0f}'
+    return (f'<div class="ex" style="--c:{color};--t:{tint}"><div class="exb">{badge}</div>'
+            f'<div class="exa"><span class="exs">{sex}</span>{ft["age"]:.0f}</div>'
+            f'<div class="ext">{title}</div>'
+            f'<div class="exd">{cp} chest pain &middot; max HR {ft["thalach"]:.0f} &middot; chol {chol}</div>'
+            f'<div class="exm">{line}</div><div class="exc">{extra}</div></div>')
+
+
+def gauge_html(score, thr, state):
+    """Animated half-circle gauge. state: flag | clear | none."""
+    import math
+    cx, cy, r = 150, 150, 112
+
+    def pt(s, rad=r):
+        t = math.pi * (1 - s)
+        return cx + rad * math.cos(t), cy - rad * math.sin(t)
+
+    def arc(s0, s1, color, w=20):
+        x0, y0 = pt(s0); x1, y1 = pt(s1)
+        return (f'<path d="M{x0:.1f},{y0:.1f} A{r},{r} 0 0 1 {x1:.1f},{y1:.1f}" fill="none" '
+                f'stroke="{color}" stroke-width="{w}"/>')
+
+    tx0, ty0 = pt(thr, r - 18); tx1, ty1 = pt(thr, r + 18)
+    if state == "none":
+        needle, big, small, col = "", "&mdash;", "NO SCORE YET", SLATE
+        ang = -90
+    else:
+        ang = -90 + 180 * max(0, min(1, score))
+        big, col = f"{score:.2f}", (AMBER if state == "flag" else BLUE)
+        small = "FLAGGED FOR REVIEW" if state == "flag" else "NOT FLAGGED"
+        needle = (f'<g class="nd" style="--a:{ang:.1f}deg"><line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - 94}" '
+                  f'stroke="{INK}" stroke-width="4" stroke-linecap="round"/></g>')
+    return f"""<html><head><style>
+body{{margin:0;font-family:Inter,-apple-system,'Segoe UI',sans-serif;background:#fff}}
+.nd{{transform-origin:{cx}px {cy}px;transform:rotate(-90deg);animation:sw 1.1s cubic-bezier(.2,.9,.3,1) forwards}}
+@keyframes sw{{to{{transform:rotate(var(--a))}}}}
+@media (prefers-reduced-motion:reduce){{.nd{{animation:none;transform:rotate(var(--a))}}}}
+.t{{font-size:11px;fill:{SLATE}}}
+</style></head><body><svg viewBox="0 0 300 232" width="100%" height="232">
+{arc(0, thr, "#CFE0F3")}{arc(thr, 1, "#F6D9A8")}
+<line x1="{tx0:.1f}" y1="{ty0:.1f}" x2="{tx1:.1f}" y2="{ty1:.1f}" stroke="{AMBER}" stroke-width="3"/>
+<text class="t" x="{pt(thr, r + 30)[0]:.0f}" y="{pt(thr, r + 30)[1]:.0f}" text-anchor="middle">flag at {thr:.2f}</text>
+<text class="t" x="{cx - r}" y="{cy + 20}" text-anchor="middle">0</text>
+<text class="t" x="{cx + r}" y="{cy + 20}" text-anchor="middle">1</text>
+{needle}<circle cx="{cx}" cy="{cy}" r="8" fill="{INK}"/>
+<text x="{cx}" y="{cy + 52}" text-anchor="middle" font-size="40" font-weight="700" fill="{INK}">{big}</text>
+<text x="{cx}" y="{cy + 74}" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.5" fill="{col}">{small}</text>
+</svg></body></html>"""
+
+
+def matrix_html(t, on_col, on_cell):
+    def cell(key, n, name, cls):
+        return (f'<div class="cmc {cls}{" on" if on_cell == key else ""}"><div class="n">{n}</div>'
+                f'<div class="k">{name}</div></div>')
+    return html(f"""<div class="cm"><div></div>
+        <div class="cmh{" on" if on_col == "flag" else ""}">Model flagged</div>
+        <div class="cmh{" on" if on_col == "clear" else ""}">Model did not flag</div>
+        <div class="cmr">Had disease</div>{cell("hit", t["tp"], "Hits", "g")}{cell("miss", t["fn"], "Misses", "r")}
+        <div class="cmr">No disease</div>{cell("false_alarm", t["fp"], "False alarms", "a")}{cell("correct", t["tn"], "Correct clears", "b")}
+        </div><div class="fine">Real results on {t["tp"] + t["fn"] + t["fp"] + t["tn"]} held-out patients the model never trained on.</div>""")
+
+
+def hist_df(scores):
+    edges = np.linspace(0, 1, 21)
+    rows = []
+    for label, val in (("Had disease", 1), ("No disease", 0)):
+        n, _ = np.histogram(scores.loc[scores["y"] == val, "score"], bins=edges)
+        rows += [{"lo": edges[i], "hi": edges[i + 1], "n": int(n[i]), "group": label} for i in range(20)]
+    return pd.DataFrame(rows)
+
+
+SLIDERS = {  # feature: (min, max, step, format) - wider than the plausible limits so bad entries can be tried
+    "age": (10.0, 110.0, 1.0, "%.0f"), "trestbps": (40.0, 280.0, 1.0, "%.0f"), "chol": (0.0, 700.0, 1.0, "%.0f"),
+    "thalach": (30.0, 240.0, 1.0, "%.0f"), "oldpeak": (-4.0, 9.0, 0.1, "%.1f"),
+}
+RANGE_HELP = {"age": "Plausible: 18 to 110", "trestbps": "Plausible: 60 to 260", "chol": "Plausible: 80 to 700",
+              "thalach": "Plausible: 50 to 230", "oldpeak": "Plausible: -3 to 8"}
+
+
+SLIDERS = {"age": (10.0, 110.0, 1.0, "%.0f"), "trestbps": (0.0, 280.0, 1.0, "%.0f"),
+           "chol": (0.0, 800.0, 1.0, "%.0f"), "thalach": (0.0, 260.0, 1.0, "%.0f"),
+           "oldpeak": (-4.0, 9.0, 0.1, "%.1f")}
+HINTS = {"age": "adults 18+", "trestbps": "typical 90-180", "chol": "typical 120-400 (0 is not real)",
+         "thalach": "typical 70-210", "oldpeak": "0 = no depression"}
 
 
 def field(f):
-    if f in hc.CHOICES:
-        opts = list(hc.CHOICES[f])
-        v = st.selectbox(hc.LABELS[f], opts, format_func=hc.CHOICES[f].get, key=f)
+    """One input: slider for numbers, buttons or a list for categories, plus a 'not available' switch."""
+    off = bool(st.session_state.get(f"na_{f}"))
+    if f in SLIDERS:
+        lo, hi, step, fmt = SLIDERS[f]
+        v = st.slider(hc.LABELS[f], min_value=lo, max_value=hi, step=step, format=fmt, key=f, disabled=off,
+                      help=HINTS[f])
     else:
-        integer = f != "oldpeak"
-        v = st.number_input(hc.LABELS[f], min_value=-10.0, max_value=1000.0,
-                            step=1.0 if integer else 0.1, format="%.0f" if integer else "%.1f", key=f)
+        opts = list(hc.CHOICES[f])
+        if len(opts) <= 2:
+            v = st.radio(hc.LABELS[f], opts, format_func=hc.CHOICES[f].get, key=f, horizontal=True, disabled=off)
+        else:
+            v = st.selectbox(hc.LABELS[f], opts, format_func=hc.CHOICES[f].get, key=f, disabled=off)
     na = st.checkbox("Not available", key=f"na_{f}")
     return None if na else v
 
 
+def panel_title(icon, text, sub):
+    show(f'<div class="ptitle"><span class="pico">{icon}</span><div><b>{text}</b><i>{sub}</i></div></div>')
+
+
 def page_patient():
-    header("Assess a patient", "Enter the intake values. The result updates as you type.")
-    st.caption("Start from an example:")
-    for col, name in zip(st.columns(len(PRESETS)), PRESETS):
-        col.button(name, key=f"preset_{name}", on_click=load_preset, args=(name,))
+    header("Assess a patient", "Load a real case, or enter your own values and watch the score move.")
+    examples = build_examples()
 
-    left, right = st.columns([1.2, 1], gap="large")
-    inputs = {}
-    with left:
-        with st.container(border=True):
-            st.markdown("**Patient**")
-            a, b, c = st.columns(3)
-            with a: inputs["age"] = field("age")
-            with b: inputs["sex"] = field("sex")
-            with c: inputs["cp"] = field("cp")
-        with st.container(border=True):
-            st.markdown("**Vitals and blood work**")
-            a, b, c = st.columns(3)
-            with a: inputs["trestbps"] = field("trestbps")
-            with b: inputs["chol"] = field("chol")
-            with c: inputs["fbs"] = field("fbs")
-        with st.container(border=True):
-            st.markdown("**Cardiac tests**")
-            a, b = st.columns(2)
-            with a: inputs["restecg"] = field("restecg")
-            with b: inputs["thalach"] = field("thalach")
-            a, b = st.columns(2)
-            with a: inputs["exang"] = field("exang")
-            with b: inputs["oldpeak"] = field("oldpeak")
+    section("1. Start with a real case",
+            "Patients from the held-out test set, picked to show every way the tool can land. Click one to load it.")
+    if not examples:
+        st.info("No example cases in the model files. Re-run train.py to create them.")
+    main_kinds = [k for k in ("hit", "correct", "miss", "false_alarm") if k in examples]
+    safe_kinds = [k for k in ("thin", "missing", "impossible") if k in examples]
+    for kinds in (main_kinds, safe_kinds):
+        if not kinds:
+            continue
+        for col, k in zip(st.columns(len(kinds)), kinds):
+            with col:
+                show(ex_card(k, examples[k]))
+                st.button("Load this case", key=f"ex_{k}", on_click=load_example, args=(k, examples[k]),
+                          use_container_width=True)
+        if kinds is main_kinds and safe_kinds:
+            show('<div class="h3">Safeguards in action</div>')
 
+    inputs = {f: (None if st.session_state.get(f"na_{f}") else st.session_state.get(f)) for f in hc.FEATURES}
     res = hc.assess(inputs, art)
+    active = st.session_state.get("active")
+    matched = bool(active) and st.session_state.get("active_snapshot") == \
+        {f: (None if inputs[f] is None else float(inputs[f])) for f in hc.FEATURES}
+
+    section("2. Set the values and read the score",
+            "Move any slider or tick Not available. The dial responds straight away.")
+    left, right = st.columns([1.1, 1], gap="large")
+
     with right:
-        if res["missing"] or res["errors"]:
-            lines = ""
-            if res["missing"]:
-                lines += "<p><b>Missing:</b> " + ", ".join(hc.LABELS[m] for m in res["missing"]) + ".</p>"
-            lines += "".join(f"<p>{e}</p>" for e in res["errors"])
-            show(f'<div class="result stop"><h3>No score yet</h3>{lines}'
-                 '<p>The model needs every value and will not guess. Fill in or correct the fields above.</p></div>')
+        if res["scored"]:
+            state = "flag" if res["flagged"] else "clear"
+            st.components.v1.html(gauge_html(res["score"], THR, state), height=240)
+            nxt = ("Send to a clinician to decide on confirmatory testing." if res["flagged"] else
+                   "Not a clearance. Continue usual care and re-check if symptoms appear.")
+            show(f'<div class="next {state}"><b>Next step</b>{nxt}</div>')
         else:
-            if res["flagged"]:
-                show('<div class="result flag"><h3>Flag for cardiac work-up</h3>'
-                     '<p>This patient looks like others who turned out to have heart disease.</p>'
-                     '<p>The threshold is set to catch most true cases, so some flagged patients will not have '
-                     'disease. A flag is not a diagnosis.</p>'
-                     '<p><b>Next step:</b> send to a clinician to decide on confirmatory testing.</p></div>')
-            else:
-                show('<div class="result noflag"><h3>Not flagged</h3>'
-                     '<p>This patient is below the flag threshold.</p>'
-                     '<p>That does not clear them. The model misses some cases, uses only ten values and knows '
-                     'nothing about symptoms or history.</p>'
-                     '<p><b>Next step:</b> continue usual care, and ask for a review if symptoms are present.</p></div>')
-            show(f'<div class="meter"><div class="meter-fill" style="width:{res["score"] * 100:.0f}%"></div>'
-                 f'<div class="meter-mark" style="left:{THR * 100:.0f}%"></div></div>'
-                 f'<div class="meter-note"><span>Score {res["score"]:.2f}</span>'
-                 f'<span>Flag at {THR:.2f} (orange marker)</span></div>'
-                 '<p class="fine">The score ranks patients. It is not the probability of disease.</p>')
-        if inputs.get("age") is not None and inputs.get("sex") is not None and not res["errors"]:
+            st.components.v1.html(gauge_html(0, THR, "none"), height=240)
+            pills = "".join(f'<span class="pill2">Missing: {hc.LABELS[m]}</span>' for m in res["missing"])
+            pills += "".join(f'<span class="pill2">{e}</span>' for e in res["errors"])
+            show(f'<div class="next stop"><b>No score. The model will not guess.</b>{pills}</div>')
+        if matched and active in REALITY and res["scored"]:
+            cls, tag, txt = REALITY[active]
+            show(f'<div class="reality {cls}"><div class="rtag">{tag}</div><p>{txt}</p></div>')
+        elif matched and active in KIND_META and not res["scored"]:
+            show(f'<div class="reality miss"><div class="rtag">{KIND_META[active][0]}</div>'
+                 f'<p>{KIND_META[active][4]}</p></div>')
+        elif matched and active == "thin":
+            show(f'<div class="reality fa"><div class="rtag">THIN DATA</div><p>{KIND_META["thin"][4]}</p></div>')
+        if res["scored"] and inputs.get("age") is not None and inputs.get("sex") is not None:
             n_sim = hc.similar_count(inputs["age"], inputs["sex"], stats)
             thin = n_sim < hc.MIN_SIMILAR
             show(f'<div class="cover{" thin" if thin else ""}">Similar patients in the training data '
-                 f'(same sex, within 5 years of age): <b>{n_sim}</b>'
+                 f'(same sex, within 5 years): <b>{n_sim}</b>'
                  f'{". The score is less reliable here." if thin else "."}</div>')
-        for w in res["warnings"]:
+        for w in res.get("warnings", []):
             st.warning(w)
 
-    if res["scored"]:
-        contrib = hc.explain(inputs, art)
+    with left:
+        with st.container(border=True):
+            panel_title("&#128100;", "Patient", "Who is being assessed")
+            a, b = st.columns(2)
+            with a: field("age")
+            with b: field("sex")
+            field("cp")
+        with st.container(border=True):
+            panel_title("&#129656;", "Vitals and blood work", "From intake and a routine blood test")
+            a, b = st.columns(2)
+            with a: field("trestbps")
+            with b: field("chol")
+            field("fbs")
+        with st.container(border=True):
+            panel_title("&#128200;", "Cardiac tests", "ECG and exercise test")
+            field("restecg")
+            a, b = st.columns(2)
+            with a: field("thalach")
+            with b: field("oldpeak")
+            field("exang")
+
+    section("3. See why, and how reliable it is")
+    c1, c2 = st.columns(2, gap="large")
+    with c1:
+        show('<div class="h3">Where this patient sits among real test patients</div>')
+        h = hist_df(art["test_scores"])
+        bars = alt.Chart(h).mark_bar(opacity=.8).encode(
+            x=alt.X("lo:Q", title="Model score", scale=alt.Scale(domain=[0, 1])), x2="hi:Q",
+            y=alt.Y("n:Q", title="Patients"),
+            color=alt.Color("group:N", title=None,
+                            scale=alt.Scale(domain=["Had disease", "No disease"], range=[AMBER, BLUE])))
+        layers = [bars, alt.Chart(pd.DataFrame({"x": [THR]})).mark_rule(color=INK, strokeDash=[5, 4], size=2).encode(x="x:Q")]
+        if res["scored"]:
+            layers.append(alt.Chart(pd.DataFrame({"x": [res["score"]]})).mark_rule(color=RED, size=4).encode(x="x:Q"))
+        st.altair_chart(polish(alt.layer(*layers).properties(height=260)))
+        show('<p class="fine">Dashed line: flag threshold. Red line: this patient. '
+             'The two groups overlap, which is why some flags are wrong.</p>')
+    with c2:
+        show('<div class="h3">What pushed the score</div>')
+        contrib = hc.explain(inputs, art) if res["scored"] else None
         if contrib:
-            show('<div class="h2">What drove this score</div>')
             df = pd.DataFrame({"factor": [f"{hc.LABELS[f].split(' (')[0]}: {fmt_val(f, inputs[f])}" for f in contrib],
                                "effect": list(contrib.values())})
             df["direction"] = np.where(df["effect"] > 0, "Raises score", "Lowers score")
             order = df.reindex(df["effect"].abs().sort_values(ascending=False).index)["factor"].tolist()
             chart = alt.Chart(df).mark_bar(cornerRadiusEnd=3).encode(
-                x=alt.X("effect:Q", title="Compared with an average patient in the training data"),
+                x=alt.X("effect:Q", title="Versus an average training patient"),
                 y=alt.Y("factor:N", sort=order, title=None),
                 color=alt.Color("direction:N", title=None,
                                 scale=alt.Scale(domain=["Raises score", "Lowers score"], range=[AMBER, BLUE])),
-                tooltip=["factor", alt.Tooltip("effect:Q", format=".2f", title="effect")]).properties(height=280)
+                tooltip=["factor", alt.Tooltip("effect:Q", format=".2f", title="effect")]).properties(height=260)
             st.altair_chart(polish(chart))
-            show('<p class="fine">Bars show how the model weighs each value. They describe the model, '
-                 'not the cause of anyone\'s condition.</p>')
+            show('<p class="fine">Describes how the model weighs each value, not the cause of anyone\'s condition.</p>')
+        else:
+            show('<div class="cover thin">Complete every field to see what drove the score.</div>')
+
+    show('<div class="h3">How the model did on real patients</div>')
+    on_cell = active if (matched and active in REALITY and res["scored"]) else None
+    on_col = ("flag" if res["flagged"] else "clear") if res["scored"] else None
+    m1, m2 = st.columns([1.1, 1], gap="large")
+    with m1:
+        show(matrix_html(test_m, on_col, on_cell))
+    with m2:
+        show('<div class="legendbox">'
+             '<div><i style="background:#0F766E"></i><b>Hit</b> a sick patient, flagged</div>'
+             '<div><i style="background:#B42318"></i><b>Miss</b> a sick patient, not flagged</div>'
+             '<div><i style="background:#B45309"></i><b>False alarm</b> a healthy patient, flagged</div>'
+             '<div><i style="background:#2563A8"></i><b>Correct clear</b> a healthy patient, not flagged</div></div>')
 
 
 # ================================================================== SCORE A FILE
