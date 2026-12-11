@@ -290,7 +290,7 @@ def per_n(recall: float, spec: float, prevalence: float, n: int = 1000) -> dict:
 
 
 REQUIRED_ARTIFACTS = ["model.joblib", "stats.json", "metrics.json",
-                      "test_scores.csv", "sample_patients.csv"]
+                      "test_scores.csv", "sample_patients.csv", "examples.json"]
 
 
 def artifacts_ready() -> bool:
@@ -310,4 +310,5 @@ def load_artifacts() -> dict:
         "metrics": json.loads((ARTIFACT_DIR / "metrics.json").read_text()),
         "test_scores": pd.read_csv(ARTIFACT_DIR / "test_scores.csv"),
         "sample": pd.read_csv(ARTIFACT_DIR / "sample_patients.csv"),
+        "examples": json.loads((ARTIFACT_DIR / "examples.json").read_text()),
     }

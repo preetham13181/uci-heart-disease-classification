@@ -92,6 +92,32 @@ def metrics_at(y, scores, t):
     }
 
 
+def pick_examples(df, test, final, thr):
+    """Real patients that show what a hit, a miss and a false alarm look like (deployed model's own output)."""
+    cand = test.dropna(subset=hc.FEATURES).copy()
+    cand["score"] = final.predict_proba(cand[hc.FEATURES])[:, 1]
+    flag = cand["score"] >= thr
+    ill = cand["target"] == 1
+    groups = {"hit": flag & ill, "correct": ~flag & ~ill, "miss": ~flag & ill, "false_alarm": flag & ~ill}
+    out = []
+    for kind, mask in groups.items():
+        pool = cand[mask].sort_values("score")
+        if pool.empty:
+            continue
+        row = pool.iloc[len(pool) // 2]
+        out.append({"kind": kind, "features": {f: float(row[f]) for f in hc.FEATURES}, "num": int(row["num"]),
+                    "source": str(row["source"]), "score": float(row["score"])})
+    stats = hc.build_stats(df)
+    full = df.dropna(subset=hc.FEATURES)
+    n_sim = [hc.similar_count(a, s, stats) for a, s in zip(full["age"], full["sex"])]
+    i = int(np.argmin(n_sim))
+    row = full.iloc[i]
+    out.append({"kind": "thin", "features": {f: float(row[f]) for f in hc.FEATURES}, "num": int(row["num"]),
+                "source": str(row["source"]), "n_similar": int(n_sim[i]),
+                "score": float(final.predict_proba(full.iloc[[i]][hc.FEATURES])[0, 1])})
+    return out
+
+
 def make_sample(test: pd.DataFrame) -> pd.DataFrame:
     """Demo batch file: real held-out rows plus a few deliberately problematic records."""
     keep = hc.FEATURES + ["target"]
@@ -156,6 +182,8 @@ def main(csv=None):
     pd.DataFrame({"y": test["target"].to_numpy(), "score": store[best]}).to_csv(
         hc.ARTIFACT_DIR / "test_scores.csv", index=False)
     make_sample(test).to_csv(hc.ARTIFACT_DIR / "sample_patients.csv", index=False)
+    (hc.ARTIFACT_DIR / "examples.json").write_text(
+        json.dumps(pick_examples(df, test, final, results[best]["threshold"]), indent=2))
     (hc.ARTIFACT_DIR / "stats.json").write_text(json.dumps(hc.build_stats(df)))
     (hc.ARTIFACT_DIR / "metrics.json").write_text(json.dumps({
         "deployed": best, "target_recall": TARGET_RECALL,
