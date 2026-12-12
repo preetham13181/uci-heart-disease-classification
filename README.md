@@ -1,3 +1,5 @@
+### App Link - https://secondlook-uci-heart-disease-classification.streamlit.app/
+
 # SecondLook: Heart Disease Risk Review
 
 A recall-first classification model and web app that flags patients who may have heart disease for further clinical review, built on the UCI Heart Disease data.
